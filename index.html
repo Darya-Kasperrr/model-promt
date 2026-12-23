@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>モデル画像プロンプトガイド</title>
+<meta name="claude:search" content="メガネモデル画像をAIで生成するときの、統一プロンプトの使い方を説明する日本語ガイド。4つの生成結果とプロンプト全文を並べ、差し替えるキーワードをオレンジで表示。候補を選んでプロンプトを組み立て、コピーできる。使用ツールはHiggsfield、生成モデルはNano Banana 3。Prompt builder, style guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161412);--ink:light-dark(#1b1816,#f4efeb);--sub:light-dark(#66605b,#b5ada6);--line:light-dark(#dfdad6,#3b3531);--key:light-dark(#c2410c,#ff9a70);--keybg:light-dark(#fdebe3,#43210f);--or:#f26a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(40px,6vw,80px) max(16px,calc((100% - 1200px)/2),4vw)}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2{font-weight:900;line-height:1.25;word-break:auto-phrase;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,40px)}h3{font-size:20px;line-height:1.4}img{display:block;width:100%}
+.lead{max-width:42em;margin-top:14px}
+.k{font-weight:700;color:var(--key);background:var(--keybg);border-radius:5px;padding:2px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.k i{white-space:nowrap;font-style:normal;font-size:13px;font-weight:500;margin-right:6px;padding-right:6px;border-right:1px solid;user-select:none;-webkit-user-select:none}
+button{font:700 15px/1.4 inherit;font-family:inherit;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--or);border-color:var(--or);color:#1b1816}
+:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+header{padding-bottom:0}h1{font-size:clamp(32px,5vw,52px)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,14px);margin-top:32px}
+.four a{color:inherit;text-decoration:none;font-weight:700}.four img{aspect-ratio:3/4;object-fit:cover}
+.four span{display:block;padding:8px 0 14px}
+@media(max-width:560px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header>
+<h1>プロンプトはひとつ。変えるのはキーワードだけ。</h1>
+<p class="lead">モデルが変わっても同じシリーズに見えるのは、カメラ・光・背景の文章をまったく変えていないからです。差し替えるのは<b class="k">オレンジの言葉</b>だけです。</p>
+<p class="lead"><b>使用ツール：</b>Higgsfield　<b>画像生成モデル：</b>Nano Banana 3</p>
+<nav class="four" aria-label="4つの生成例">
+<a href="#model-1"><img src="m1-1.jpg" alt="黒髪ボブのモデル"><span>1　黒髪ボブ</span></a>
+<a href="#model-2"><img src="m2-1.jpg" alt="ジンジャーマレットのモデル"><span>2　ジンジャーマレット</span></a>
+<a href="#model-3"><img src="m3-2.jpg" alt="黒髪シャグのモデル"><span>3　黒髪シャグ</span></a>
+<a href="#model-4"><img src="m4-3.jpg" alt="ブリーチショートのモデル"><span>4　ブリーチショート</span></a>
+</nav>
+</header>
+
+<style>
+#rule{background:var(--or);color:#1b1816}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:clamp(28px,5vw,72px);margin-top:36px}
+.two h3{font-size:24px;font-weight:900;padding-bottom:10px;border-bottom:2px solid}
+.two ul{list-style:none;padding:0}.two li{padding:9px 0;border-bottom:1px solid #1b181640;line-height:1.6}
+.dna{columns:2;column-gap:32px}.dna li{break-inside:avoid}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.dna{columns:1}}
+</style>
+<section id="rule">
+<h2>統一感は「変えない文章」がつくる</h2>
+<p class="lead">モデルごとに新しいプロンプトを書くと、画角も光もばらつきます。共通のプロンプトを1本決め、髪型・服・ポーズなど雰囲気を担うキーワードだけを入れ替えます。</p>
+<div class="two">
+<div><h3>変えない：スタイルの核</h3><ul class="dna">
+<li>大人のモデル1人を、頭からつま先まで全身で見せる</li>
+<li>急なハイアングルで、上から見た誇張された遠近感をつくる</li>
+<li>14mm超広角レクティリニアレンズで、頭と肩を大きく見せる</li>
+<li>手・小物・靴は、すべて余裕をもってフレーム内に収める</li>
+<li>地に足のついた表情豊かなポーズで、動きと態度を加える</li>
+<li>オーバーサイズの重ね着とワイドなシルエット</li>
+<li>細身のアイウェアと小さなアクセサリーで、2000年代初頭らしさを出す</li>
+<li>個性のある服の配色で、純白の空間に色を加える</li>
+<li>床と背景は、端から端まで継ぎ目のない輝く白</li>
+<li>足元の床にだけ、短い接地影を落とす</li>
+<li>自然な肌と質感のある生地で、写真らしいリアルさを保つ</li>
+<li>控えめな粒子とやわらかいコントラストで、エディトリアルに仕上げる</li>
+</ul></div>
+<div><h3>変える：7つのキーワード</h3><ul>
+<li><b>モデル</b>　髪型・髪色・肌の特徴</li>
+<li><b>トップス</b>　上半身の服と重ね着</li>
+<li><b>ボトムス</b>　パンツの形・色・素材</li>
+<li><b>靴</b>　種類と色</li>
+<li><b>小物</b>　アイウェア・バッグ・アクセサリー</li>
+<li><b>ポーズ</b>　体の向き・手の位置・表情</li>
+<li><b>配色</b>　服と小物に合わせた色の組み合わせ</li>
+</ul></div>
+</div>
+</section>
+
+<style>
+.ex{border-top:1px solid var(--line);padding-block:clamp(32px,5vw,64px)}
+.ex:first-of-type{margin-top:36px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 10px}
+.shots img{height:100%;object-fit:cover;aspect-ratio:3/4}
+.note{font-size:14px;color:var(--sub);line-height:1.7}
+.ptext{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr;gap:20px 48px;line-height:2}
+.ptext p:nth-child(2){grid-column:1}.ptext p:nth-child(3){grid-column:2;grid-row:1/3}
+details{margin-top:18px}summary{cursor:pointer;font-weight:700;padding:10px 0}
+details .ptext{margin-top:6px;line-height:1.9;font-size:15px}
+@media(max-width:760px){.ptext{display:block}.ptext p+p{margin-top:18px}}
+</style>
+<section id="examples">
+<h2>4つの結果と、使ったプロンプト</h2>
+<p class="lead">黒い文字は4本とも一字一句同じです。オレンジの部分だけを見比べてください。</p>
+<div id="ex"></div>
+</section>
+
+<style>
+#build{background:light-dark(#f3f0ee,#221e1b)}
+.bld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:32px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;padding:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{font-weight:500;font-size:14px;padding:6px 12px;text-align:left}
+.opts button[aria-pressed=true]{background:var(--keybg);border-color:var(--key);color:var(--key);font-weight:700}
+#out{line-height:2}@media(min-width:900px){#out{line-height:1.8}#out,.bld>div:last-child{position:sticky;top:20px}#out{position:static}}#out p+p{margin-top:16px}
+@media(max-width:760px){.bld{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="build">
+<h2>キーワードを選んで組み立てる</h2>
+<p class="lead">候補を選ぶと、オレンジの部分だけが入れ替わります。完成した文章はそのままコピーして使えます。</p>
+<div class="bld"><div id="sets"></div>
+<div><div id="out" aria-live="off"></div><div class="btns"><button class="go" id="cj">日本語をコピー</button><button class="go" id="ce">英語をコピー</button><button id="rnd">ランダムに選ぶ</button></div></div></div>
+</section>
+
+<style>
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,14px);margin:28px 0}
+.gl img{aspect-ratio:1;object-fit:cover}
+.gl .a{object-position:50% 20%}
+.add{font-size:18px;font-weight:500;max-width:44em;line-height:2}
+.same{padding-left:1.4em;margin-top:18px;max-width:46em}.same li{padding:6px 0}
+@media(max-width:560px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="glasses">
+<h2>同じ人・同じメガネで3カットにする</h2>
+<p class="lead">メガネの参考画像を添付し、統一プロンプトの最後に次の指示を足します。</p>
+<div class="gl"><img src="m1-2.jpg" alt="パール調の飾りが付いたテンプルのアップ"><img src="m2-3.jpg" alt="黒いリボン飾りが付いたテンプルのアップ"><img class="a" src="m3-2.jpg" alt="金具が付いた黒縁メガネのアップ"><img src="m4-3.jpg" alt="ハート形の飾りが付いたテンプルのアップ"></div>
+<p class="add" id="addj">参考画像1〜6のメガネを使用。コラージュのように、写真を3バリエーションで作成。メガネの細部は参考画像と同じにし、高精細・高品質で描写する。3カットのうち1カットはクローズアップにする。</p>
+<div class="btns"><button class="go" id="aj">日本語をコピー</button><button class="go" id="ae">英語をコピー</button></div>
+<h3 style="margin-top:44px">同じモデルを保つには</h3>
+<ul class="same">
+<li><b class="k">モデル</b>の言葉は、一字一句同じまま使い回す。服やポーズを変えるときも触らない。</li>
+<li>3カットは別々に作らず、1回の生成でまとめて出す。</li>
+<li>追加のカットが必要なときは、できあがった画像も参考画像として添付する。</li>
+<li>生成後は、顔立ち・髪型・メガネの形・テンプルの飾りを参考画像と見比べる。</li>
+</ul>
+</section>
+<footer class="note" style="border-top:1px solid var(--line);padding-block:28px">掲載画像の人物はAI（Higgsfield／Nano Banana 3）で生成したものです。プロンプトの日本語は英語原文からの翻訳です。</footer>
+
+<script>{
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const L={m:'モデル',t:'トップス',b:'ボトムス',f:'靴',a:'小物',p:'ポーズ',c:'配色'};
+const T={
+ja:['{m}の全身を写した、Gen Zファッションエディトリアル写真。14mm超広角レクティリニアレンズで上から撮影。カメラは上方のやや前方に置き、約60度下向きに傾ける。顔はレンズに向けて上げる。カメラに近い頭と肩を誇張し、体は足元に向かって遠ざかるように見せる。全身、すべての指先、小物、両方の靴をフレーム内に収め、シルエット全体の周囲に十分な余白をとる。縦3:4の構図、円形の魚眼の縁はなし。',
+'モデルは{t}を着用し、{b}と{f}を合わせる。{a}を加える。ポーズ：{p}。配色は{c}。表情豊かで自信のある態度、説得力のあるオーバーサイズのバランス、自然な生地のしわ、さりげなく崩したスタイリング。',
+'輝くような純白（#FFFFFF）の継ぎ目のないスタジオの床と背景。端から端まで完全に白く、地平線、グレーの落ち込み、グラデーション、色付きの光のにじみ、ビネットは一切見せない。上方とカメラ左からの、やわらかく方向性のあるスタジオ光。短くやわらかな輪郭の接地影は、足の真下とすぐ周囲の床にだけ落とす。背景に影は出さない。モデルの自然な陰影、リアルな肌、触感の伝わる生地のディテールを保つ。服の色は豊かに、コントラストは穏やかに和らげ、細かなアナログ粒子は被写体にのみ加える。2000年代初頭のファッションエディトリアルの遊び心あるエネルギーに、現代のGen Zスタイリングを合わせる。大人のモデル1人のみ。手足の見切れ、余分な人物、文字、見えるロゴ、枠線、インターフェース要素、透かしはなし。'],
+en:['Full-body Gen Z fashion editorial photograph of {m}, shot from above with a 14mm ultra-wide rectilinear lens. Camera above and slightly in front, tilted approximately 60 degrees downward; face lifted toward the lens. Exaggerated near-camera head and shoulders, with the body receding toward the feet. Keep the complete figure, every fingertip, accessory, and both shoes inside the frame, with clear space around the entire silhouette. Vertical 3:4 composition, no circular fisheye borders.',
+'The model wears {t}, paired with {b} and {f}. Add {a}. Pose: {p}. Use a palette of {c}. Expressive, self-assured attitude, believable oversized proportions, natural fabric folds, and casually imperfect styling.',
+'Brilliant pure-white (#FFFFFF) seamless studio floor and background, completely white edge to edge with no visible horizon, grey falloff, gradients, colored light spill, or vignette. Soft directional studio light from above and camera left; a short, softly defined grounding shadow falls only on the floor beneath and immediately around the feet. No backdrop shadows. Preserve natural shading on the model, realistic skin, and tactile fabric detail. Rich clothing colors, gently softened contrast, and fine analog grain on the subject only. Playful early-2000s fashion-editorial energy with contemporary Gen Z styling. One adult model only; no cropped limbs, extra people, text, visible logos, borders, interface elements, or watermark.']};
+const ADD='Use the glasses from reference pictures 1–6. Make 3 variations of the photo, like a collage. Keep the details of the glasses the same as in the reference pictures, highly detailed and in high quality. Make one of the three frames a close-up.';
+const text=(l,v)=>T[l].map(p=>p.replace(/\{(\w)\}/g,(_,k)=>v[k])).join('\n\n');
+const html=(l,v)=>T[l].map(p=>'<p>'+esc(p).replace(/\{(\w)\}/g,(_,k)=>`<b class="k"><i>${L[k]}</i>${esc(v[k])}</b>`)+'</p>').join('');
+const E=[
+{n:'黒髪ボブ',alt:['見上げるポーズ','メガネのアップ','全身寄りのポーズ'],note:'画像ではウィンドブレーカーが省かれ、サングラスの代わりに参考画像のメガネが入っています。',
+ja:{m:'シャープな黒髪ボブの、大人の東アジア系女性',t:'チャコールのリブタンクの上に、オーバーサイズのシルバーグレーのウィンドブレーカー',b:'とてもワイドなウォッシュドブルーのジーンズ',f:'黒とシルバーのメッシュスニーカー',a:'細身の黒いサングラス、小さなコバルトのショルダーバッグ、シルバーのイヤーカフ',p:'両足を地面につけたまま体をひねる途中。片腕は横へゆるく伸ばし、もう片方の手でバッグのストラップを持つ。ジャケットは外側に揺れ、顔は上向き',c:'シルバーグレー、チャコール、ウォッシュドブルー、コバルト、黒'},
+en:{m:'an adult East Asian woman with a sharp black bob',t:'an oversized silver-grey windbreaker over a charcoal ribbed tank',b:'very wide washed-blue jeans',f:'black-and-silver mesh trainers',a:'slim black sunglasses, a small cobalt shoulder bag, and silver ear cuffs',p:'mid-pivot with both feet grounded, one arm loosely extended to the side and the other holding the bag strap, jacket swinging outward and face turned up',c:'silver grey, charcoal, washed blue, cobalt, and black'}},
+{n:'ジンジャーマレット',alt:['メガネに手を添えるポーズ','全身','メガネのアップ'],note:'画像の服装は下の文章と異なり、バターイエローのジャケット、ピンクのTシャツ、チョコレート色のパンツです。',
+ja:{m:'色白でそばかすのある肌、短いジンジャーのマレットヘアの、大人のアンドロジナスなモデル',t:'不透明な白いタンクの上に、ゆったりしたライムグリーンのメッシュ長袖トップス',b:'クリーム色のサイドストライプが入った、極太の黒いトラックパンツ',f:'サンドカラーのメッシュランニングスニーカー',a:'黒いラップアラウンドサングラス、コンパクトなシルバーのクロスボディポーチ、細い黒のコードネックレス',p:'両足をしっかり開いた浅いサイドランジ。片手は太ももの上に置き、もう片方の腕は外側に曲げて手の力を抜いて開く。顔は上向きで、かすかな笑み',c:'ライムグリーン、白、黒、クリーム、シルバー'},
+en:{m:'an adult androgynous model with fair freckled skin and a short ginger mullet',t:'a loose lime-green mesh long-sleeve top over an opaque white tank',b:'extra-wide black track pants with cream side stripes',f:'sand-colored mesh running sneakers',a:'black wraparound sunglasses, a compact silver crossbody pouch, and a thin black cord necklace',p:'feet firmly apart in a shallow side lunge, one hand resting on the upper thigh and the other arm bent outward with a relaxed open hand, face tilted up with a subtle grin',c:'lime green, white, black, cream, and silver'}},
+{n:'黒髪シャグ',alt:['全身','メガネのアップ','前かがみのポーズ'],note:'アンバーのサングラスの代わりに、参考画像のメガネが入っています。',
+ja:{m:'ミディアムブラウンの肌に、短い黒髪シャグカットの、大人の女性',t:'ウォッシュドブラックのベビーTシャツの上に、赤とクリームのパネル切り替えのオーバーサイズレーシングジャケット',b:'膝に立体的な切り替えのある、ワイドな色落ちブラックジーンズ',f:'赤いトリムの入ったクリーム色のスケートスニーカー',a:'細身のアンバーのサングラス、短いシルバーチェーン、黒いナイロンベルト',p:'足を前後にずらして広く踏みしめ、上半身を軽くひねる。片手でジャケットの襟を持ち上げ、もう片方の手は腰の横へゆるく伸ばす。顔は上げ、楽しげな表情',c:'レーシングレッド、クリーム、ウォッシュドブラック、アンバー、シルバー'},
+en:{m:'an adult woman with medium-brown skin and a short black shag haircut',t:'an oversized red-and-cream paneled racing jacket over a washed-black baby tee',b:'wide faded-black jeans with articulated knees',f:'cream skate sneakers with red trim',a:'narrow amber sunglasses, a short silver chain, and a black nylon belt',p:'feet planted in a broad staggered stance, torso twisted slightly, one hand lifting the jacket collar and the other extended loosely beside the hip, face raised with an amused expression',c:'racing red, cream, washed black, amber, and silver'}},
+{n:'ブリーチショート',alt:['腕を広げた全身','しゃがんだポーズ','メガネのアップ'],note:'黒いサングラスの代わりに、参考画像のメガネが入っています。',
+ja:{m:'温かみのあるブラウンの肌に、短いブリーチブロンドのクロップヘアの、大人のモデル1人',t:'無地のミント色のクルーネックを下に重ねた、ウォッシュドアシッドイエローのオーバーサイズTシャツ',b:'バーガンディのウエストバンドが見える、極太の色落ちバイオレットデニムパンツ',f:'ボリュームのある黒いスケートスニーカー',a:'細身の黒いラップアラウンドサングラス、細いシルバーチェーン、小さなシルバーのフープピアス',p:'膝を曲げ、力を抜いて横に傾く。足は開いて地面につけ、片腕は斜め外側へ伸ばし、もう片方は肩の横で曲げる。あごをカメラに向けて上げる',c:'アシッドイエロー、色落ちバイオレット、ミント、バーガンディ、黒'},
+en:{m:'one adult model with warm brown skin and a short bleached-blond crop',t:'a washed acid-yellow oversized T-shirt with a plain mint crewneck layered underneath',b:'extra-wide faded-violet denim trousers with a visible burgundy waistband',f:'chunky black skate sneakers',a:'narrow black wraparound sunglasses, a slim silver chain, and a small silver hoop earring',p:'knees bent in a relaxed side lean, feet planted apart, one arm extended diagonally outward and the other bent beside the shoulder, chin raised toward the camera',c:'acid yellow, faded violet, mint, burgundy, and black'}}];
+const $=i=>document.getElementById(i);
+$('ex').innerHTML=E.map((e,i)=>`<article class="ex" id="model-${i+1}"><h3>${i+1}　${e.n}</h3><div class="shots">${e.alt.map((a,j)=>`<img src="m${i+1}-${j+1}.jpg" alt="${e.n}、${a}">`).join('')}</div><p class="note">${e.note}</p><div class="ptext">${html('ja',e.ja)}</div><div class="btns"><button class="go" data-l="ja" data-i="${i}">日本語をコピー</button><button class="go" data-l="en" data-i="${i}">英語をコピー</button></div><details><summary>英語の原文を見る</summary><div class="ptext" lang="en">${html('en',e.en)}</div></details></article>`).join('');
+const copy=async(b,s)=>{const o=b.dataset.o||=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent='コピーしました'}catch{b.textContent='コピーできませんでした'}setTimeout(()=>b.textContent=o,1800)};
+$('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b)copy(b,text(b.dataset.l,E[b.dataset.i][b.dataset.l]))});
+const O={
+m:[['ブリーチクロップヘアの大人のモデル','an adult model with a bleached crop'],['コッパーボブの大人の女性','an adult woman with a copper bob'],['ダークカラーの前髪がある大人の男性','an adult man with a dark fringe'],['バズカットの大人のモデル','an adult model with a buzz cut'],['ロングブレイズの大人の女性','an adult woman with long braids']],
+t:[['クルーネックに重ねたオーバーサイズTシャツ','an oversized tee over a crewneck'],['タンクに重ねたトラックジャケット','a track jacket over a tank'],['サーマルに重ねたフットボールジャージー','a football jersey over a thermal'],['コットンに重ねたクロップド丈ウィンドブレーカー','a cropped windbreaker over cotton'],['オーバーサイズのラグビーシャツ','an oversized rugby shirt'],['リブトップスに重ねたテクニカルシェル','a technical shell over a ribbed top']],
+b:[['極太のバイオレットデニム','extra-wide violet denim'],['ストーンカラーのパラシュートパンツ','stone parachute trousers'],['バギーなインディゴジーンズ','baggy indigo jeans'],['チョコレート色のコーデュロイパンツ','chocolate corduroys'],['長めのチャコールデニムショーツ','long charcoal denim shorts'],['サンドカラーのカーゴパンツ','sand cargo trousers'],['ネイビーのトラックパンツ','navy track pants']],
+f:[['ボリュームのあるスケートスニーカー','chunky skate sneakers'],['シルバーのメッシュランナー','silver mesh runners'],['スエードのレトロスニーカー','suede retro trainers'],['黒いトレイルスニーカー','black trail sneakers'],['バーガンディのレースアップシューズ','burgundy lace-up shoes']],
+a:[['細身のラップアラウンドサングラスとシルバーチェーン','narrow wraparound sunglasses and a silver chain'],['オーバルサングラスとナイロンのショルダーバッグ','oval sunglasses and a nylon shoulder bag'],['ニットビーニーとウォレットチェーン','a knit beanie and a wallet chain'],['キャンバスのクロスボディバッグとシルバーフープ','a canvas crossbody bag and silver hoops']],
+p:[['足をつけて横に傾き、片腕を伸ばす','grounded side lean with one arm extended'],['重心を移し、片手を襟に添える','weight shifted with one hand on the collar'],['ひじを曲げて横へ一歩','sideways step with bent elbows'],['ジャケットの端を持ち、膝をやわらかく弾ませる','soft bent-knee bounce holding jacket edges'],['足をつけて体をひねり、片腕を開く','grounded pivot with one arm open']],
+c:[['アシッドイエロー／色落ちバイオレット／黒','acid yellow / faded violet / black'],['コバルト／ストーン／シルバー','cobalt / stone / silver'],['チェリー／クリーム／インディゴ','cherry / cream / indigo'],['バター／ピンク／チョコレート','butter / pink / chocolate'],['ミント／チャコール／グリーン','mint / charcoal / green'],['シルバー／ウォッシュドブルー／コバルト','silver / washed blue / cobalt']]};
+const S={m:1,t:3,b:3,f:2,a:3,p:3,c:3};
+const val=n=>Object.fromEntries(Object.keys(O).map(k=>[k,O[k][S[k]][n]]));
+$('sets').innerHTML=Object.keys(O).map(k=>`<fieldset><legend>${L[k]}</legend><div class="opts">${O[k].map((o,i)=>`<button data-k="${k}" data-i="${i}">${o[0]}</button>`).join('')}</div></fieldset>`).join('');
+const draw=()=>{$('out').innerHTML=html('ja',val(0));$('sets').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.k]==b.dataset.i))};
+$('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S[b.dataset.k]=+b.dataset.i;draw()}});
+$('rnd').onclick=()=>{for(const k in O)S[k]=Math.floor(Math.random()*O[k].length);draw()};
+$('cj').onclick=e=>copy(e.currentTarget,text('ja',val(0)));$('ce').onclick=e=>copy(e.currentTarget,text('en',val(1)));
+$('aj').onclick=e=>copy(e.currentTarget,$('addj').textContent);$('ae').onclick=e=>copy(e.currentTarget,ADD);
+draw();
+}</script>
+</body></html>
